@@ -13,7 +13,7 @@ const UserIdentifiers = () => {
     let identifiers = new RNInsiderIdentifier();
     identifiers.addEmail("mobilexuseinsider@useinsider.com");
 
-    currentUser.login(identifiers, (insiderID: string) => {
+    currentUser.login(identifiers, (insiderID: string | null) => {
       console.log("[INSIDER][insiderID]: ", insiderID);
     });
 

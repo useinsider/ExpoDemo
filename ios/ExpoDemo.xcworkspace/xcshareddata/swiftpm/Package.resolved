@@ -1,0 +1,15 @@
+{
+  "originHash" : "087efd92c4a8209d3e348e1d8f8d61736145a78b4c6c173b36a42a71304a63b1",
+  "pins" : [
+    {
+      "identity" : "insider-ios-sdk",
+      "kind" : "remoteSourceControl",
+      "location" : "https://github.com/useinsider/Insider-iOS-SDK",
+      "state" : {
+        "revision" : "d00df4d0ae3fa2b90dd45011dfc6072cfa351492",
+        "version" : "2.5.1"
+      }
+    }
+  ],
+  "version" : 3
+}

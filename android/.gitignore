@@ -11,6 +11,7 @@ local.properties
 *.iml
 *.hprof
 .cxx/
+gradle/gradle-daemon-jvm.properties
 app/agconnect-services.json
 app/google-services.json
 

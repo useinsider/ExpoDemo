@@ -5,6 +5,11 @@ import renderer, { act } from 'react-test-renderer';
 import ParallaxScrollView from '@/components/ParallaxScrollView';
 
 jest.mock('react-native-worklets', () => require('react-native-worklets/src/mock'));
+// Reanimated 4.7's mock initialises JSReanimated, whose setCSSEventHandler throws under Jest.
+jest.mock('react-native-reanimated/src/css/native/proxy', () => ({
+  ...jest.requireActual('react-native-reanimated/src/css/native/proxy'),
+  setCSSEventHandler: jest.fn(),
+}));
 jest.mock('react-native-reanimated', () => require('react-native-reanimated/mock'));
 
 jest.mock('react-native/Libraries/Utilities/useColorScheme', () => ({

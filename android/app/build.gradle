@@ -93,7 +93,7 @@ android {
     namespace 'com.useinsider.expodemo'
     defaultConfig {
         // FIXME-INSIDER: Please change with your application ID.
-        applicationId 'com.useinsider.expodemo'
+        applicationId 'com.useinsider.ecommerce'
         minSdkVersion rootProject.ext.minSdkVersion
         targetSdkVersion rootProject.ext.targetSdkVersion
         versionCode 1
@@ -106,8 +106,8 @@ android {
     signingConfigs {
         debug {
             // FIXME-INSIDER: Please change with your key store information.
-            storeFile file('test.jks')
-            keyAlias 'test'
+            storeFile file('insider.jks')
+            keyAlias 'insider'
             keyPassword '123456'
             storePassword '123456'
             v1SigningEnabled true
@@ -125,7 +125,7 @@ android {
             def enableShrinkResources = findProperty('android.enableShrinkResourcesInReleaseBuilds') ?: 'false'
             shrinkResources enableShrinkResources.toBoolean()
             minifyEnabled enableMinifyInReleaseBuilds
-            proguardFiles getDefaultProguardFile("proguard-android.txt"), "proguard-rules.pro"
+            proguardFiles getDefaultProguardFile("proguard-android-optimize.txt"), "proguard-rules.pro"
             def enablePngCrunchInRelease = findProperty('android.enablePngCrunchInReleaseBuilds') ?: 'true'
             crunchPngs enablePngCrunchInRelease.toBoolean()
         }

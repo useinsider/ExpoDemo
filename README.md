@@ -31,20 +31,27 @@ This Demo contains simple methods that you can use with the Insider SDK.
 
 Install all npm packages by running the `npm install` command in the home directory.
 
-Replace partner name and app group value in `app/_layout.tsx` with your info.
+Replace partner name and app group value in `app/_layout.tsx` with your info. The other values are set for Insider's internal test apps; replace them to run the demo with your own app:
+
+| Value | Where | Demo value |
+|---|---|---|
+| App group | `app/_layout.tsx`, the three `.entitlements` files, `APP_GROUP` in `InsiderNotificationService/NotificationService.m` and `InsiderNotificationContent/NotificationViewController.m` | `group.com.useinsider.mobile-ios` |
+| Apple Team ID | `DEVELOPMENT_TEAM` of all targets in Xcode | `276CUFK954` |
+| iOS bundle identifier | main target, plus `.InsiderNotificationService` and `.InsiderNotificationContent` for the extensions | `com.useinsider.demo.internal` |
+| Android application ID | `applicationId` in `android/app/build.gradle` | `com.useinsider.ecommerce` |
 
 Note: Can easily find the warnings added as comments by searching the `FIXME-INSIDER` key in the project and you can quickly make the necessary arrangements for the project.
 
 ## IMPORTANT
 
 * The expo prebuild command was executed, generating the necessary native project files (android and ios directories) for both Android and iOS platforms. Please review the [Expo docs](https://docs.expo.dev/workflow/customizing/).
-* Due to the inconsistent behavior of the iOS push token swizzling method, the `[Insider registerDeviceTokenWithApplication:application deviceToken:deviceToken];` method has been used within the didRegisterForRemoteNotificationsWithDeviceToken method in the AppDelegate.mm file.
-* The Insider SDK includes swizzle methods for iOS push delegate methods. To ensure these methods function correctly, you must add the command `UNUserNotificationCenter.currentNotificationCenter.delegate = self;` to the AppDelegate.mm file.
+* Due to the inconsistent behavior of the iOS push token swizzling method, the `[Insider registerDeviceTokenWithApplication:application deviceToken:deviceToken];` method has been used within the didRegisterForRemoteNotificationsWithDeviceToken method in the AppDelegate.swift file.
+* The Insider SDK includes swizzle methods for iOS push delegate methods. To ensure these methods function correctly, you must add the command `UNUserNotificationCenter.currentNotificationCenter.delegate = self;` to the AppDelegate.swift file. On Expo SDK 58 the window is created by `SceneDelegate.swift` (the scene-based life cycle the iOS 27 SDK requires), not by AppDelegate.
 
 ### Android
 
-1. Add `google-services.json` and `agconnect-services.json` to `android/app` folder.
-2. Add your keystore file to `android/app` folder and replace `signingConfigs` attributes in `android/app/build.gradle` file with your info.
+1. Add `google-services.json` and `agconnect-services.json` to `android/app` folder. Both are git-ignored; for the demo values, copy them from the `app` module of the Android SDK repository.
+2. Add your keystore file to `android/app` folder and replace `signingConfigs` attributes in `android/app/build.gradle` file with your info. The demo uses `insider.jks` from the same `app` module; it is git-ignored too.
 3. Replace manifestPlaceholders -> partner value with your partner name in `android/app/build.gradle` file. (This step is important to add test device with QR or Email in the panel.)
 4. And run project with `npm run android` command.
 
@@ -54,3 +61,19 @@ Note: Can easily find the warnings added as comments by searching the `FIXME-INS
 2. Replace `insider` URL type in main target Info -> URL Types with your partner name. (This step is important to add test device with QR or Email in the panel.)
 3. Change APP_GROUP variables value in `InsiderNotificationService/NotificationService.m` and `InsiderNotificationContent/NotificationViewController.m` files.
 4. And run project with `npm run ios` command.
+
+### Android Release Builds and R8
+
+Expo SDK 58 enables R8 for release builds (`android.enableMinifyInReleaseBuilds=true` in `android/gradle.properties`). Without the rule below, the WorkManager version that `react-native-insider` uses crashes at launch with `Failed to create an instance of class androidx.work.impl.WorkDatabase`. The rule is already in `android/app/proguard-rules.pro`:
+
+```
+-keep class * extends androidx.room.RoomDatabase { <init>(); }
+```
+
+### Android Network Security Config
+
+`android/app/src/main/res/xml/network_security_config.xml` trusts both system and user-installed certificate authorities, so the SDK's requests also work behind a TLS-inspecting proxy that installs its CA as a user certificate. The `debug` and `debugOptimized` variants also allow cleartext traffic, which the Metro bundler needs.
+
+## License
+
+This project is a demo application for Insider SDK integration, licensed under the [MIT License](LICENSE).
