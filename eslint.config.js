@@ -7,4 +7,8 @@ module.exports = defineConfig([
   {
     ignores: ['dist/*'],
   },
+  {
+    files: ['__mocks__/**'],
+    languageOptions: { globals: { jest: 'readonly' } },
+  },
 ]);

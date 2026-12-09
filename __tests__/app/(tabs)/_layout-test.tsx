@@ -8,7 +8,9 @@ jest.mock('@/hooks/useColorScheme', () => ({ useColorScheme: jest.fn() }));
 
 jest.mock('expo-router', () => {
   const MockTabs = ({ children }: { children?: React.ReactNode }) => <>{children}</>;
-  MockTabs.Screen = () => null;
+  MockTabs.Screen = function MockTabsScreen() {
+    return null;
+  };
   return { Tabs: MockTabs };
 });
 
