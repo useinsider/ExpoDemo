@@ -12,3 +12,6 @@
 -keep class com.facebook.react.turbomodule.** { *; }
 
 # Add any project specific keep options here:
+
+# Room creates WorkManager's database by reflection; R8 must keep its constructor (MOB-33469).
+-keep class * extends androidx.room.RoomDatabase { <init>(); }

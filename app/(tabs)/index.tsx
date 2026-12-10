@@ -83,7 +83,7 @@ async function requestLocationPermission() {
   }
 }
 
-export default function main() {
+export default function Main() {
   const isDarkMode = useColorScheme() === "dark";
 
   const backgroundStyle = {

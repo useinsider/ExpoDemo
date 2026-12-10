@@ -32,7 +32,7 @@ jobs:
           node-version: 22
 
       - name: Install dependencies
-        run: npm install --registry=https://registry.npmjs.org --no-audit --no-fund
+        run: npm ci --registry=https://registry.npmjs.org --no-audit --no-fund
 
       - name: Unit Tests
         run: npx jest --ci
@@ -61,7 +61,7 @@ jobs:
       - uses: gradle/actions/setup-gradle@v4
 
       - name: Install dependencies
-        run: npm install --registry=https://registry.npmjs.org --no-audit --no-fund
+        run: npm ci --registry=https://registry.npmjs.org --no-audit --no-fund
 
       - name: Export JS bundles
         run: |
@@ -73,12 +73,12 @@ jobs:
           done
           npx expo export "${args[@]}" --output-dir "$RUNNER_TEMP/export"
 
-      # The debug signing config expects android/app/test.jks; both files are gitignored.
+      # The debug signing config expects android/app/insider.jks; both files are gitignored.
       - name: Write CI-only Firebase config and keystore
         run: |
           set -euo pipefail
           cp ci/fixtures/google-services.json android/app/google-services.json
-          keytool -genkeypair -keystore android/app/test.jks -alias test \
+          keytool -genkeypair -keystore android/app/insider.jks -alias insider \
             -storepass 123456 -keypass 123456 -keyalg RSA -keysize 2048 -validity 1 \
             -dname "CN=CI Throwaway"
 
@@ -101,7 +101,7 @@ jobs:
           node-version: 22
 
       - name: Install dependencies
-        run: npm install --registry=https://registry.npmjs.org --no-audit --no-fund
+        run: npm ci --registry=https://registry.npmjs.org --no-audit --no-fund
 
       - name: Install pods
         working-directory: ios

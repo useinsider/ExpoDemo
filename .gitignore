@@ -2,17 +2,19 @@ node_modules/
 .expo/
 dist/
 npm-debug.*
+yarn-debug.*
+yarn-error.*
 *.jks
 *.p8
 *.p12
 *.key
 *.mobileprovision
+*.pem
 *.orig.*
 web-build/
 ios/Podfile.lock
 ios/Pods
 android/.gradle
-.idea
 # macOS
 .DS_Store
 
@@ -21,4 +23,26 @@ android/.gradle
 
 expo-env.d.ts
 # @end expo-cli
-package-lock.json
+
+# Native
+.kotlin/
+
+# Metro
+.metro-health-check*
+
+# local env files
+.env*.local
+
+# typescript
+*.tsbuildinfo
+
+# IDE and editor settings
+.vscode/
+.idea/
+.fleet/
+.zed/
+*.code-workspace
+*.iml
+
+# Claude Code local state and worktrees
+.claude/
