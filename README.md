@@ -51,9 +51,8 @@ Note: Can easily find the warnings added as comments by searching the `FIXME-INS
 ### Android
 
 1. Add `google-services.json` and `agconnect-services.json` to `android/app` folder. Both are git-ignored; for the demo values, copy them from the `app` module of the Android SDK repository.
-2. Add your keystore file to `android/app` folder and replace `signingConfigs` attributes in `android/app/build.gradle` file with your info. The demo uses `insider.jks` from the same `app` module; it is git-ignored too.
-3. Replace manifestPlaceholders -> partner value with your partner name in `android/app/build.gradle` file. (This step is important to add test device with QR or Email in the panel.)
-4. And run project with `npm run android` command.
+2. Replace manifestPlaceholders -> partner value with your partner name in `android/app/build.gradle` file. (This step is important to add test device with QR or Email in the panel.)
+3. And run project with `npm run android` command.
 
 ### iOS
 

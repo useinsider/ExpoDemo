@@ -103,15 +103,13 @@ android {
         // FIXME-INSIDER: Please change with your partner name.
         manifestPlaceholders = ['partner': 'your_partner_name']
     }
+    // FIXME-INSIDER: Replace with your own keystore before shipping a release build.
     signingConfigs {
         debug {
-            // FIXME-INSIDER: Please change with your key store information.
-            storeFile file('insider.jks')
-            keyAlias 'insider'
-            keyPassword '123456'
-            storePassword '123456'
-            v1SigningEnabled true
-            v2SigningEnabled true
+            storeFile file('debug.keystore')
+            storePassword 'android'
+            keyAlias 'androiddebugkey'
+            keyPassword 'android'
         }
     }
     buildTypes {
