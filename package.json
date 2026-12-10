@@ -9,7 +9,6 @@
     "android": "expo run:android",
     "prebuild": "expo prebuild",
     "ios": "expo run:ios",
-    "web": "expo start --web",
     "test": "jest --watchAll",
     "lint": "expo lint",
     "expo:upgrade": "expo upgrade"
@@ -29,14 +28,12 @@
     "expo-system-ui": "~58.0.7",
     "expo-web-browser": "~58.1.0",
     "react": "19.3.0",
-    "react-dom": "19.3.0",
     "react-native": "0.88.2",
     "react-native-gesture-handler": "~3.3.0",
     "react-native-insider": "9.2.2-nh",
     "react-native-reanimated": "4.7.1",
     "react-native-safe-area-context": "~5.11.1",
     "react-native-screens": "~4.31.0",
-    "react-native-web": "~0.21.0",
     "react-native-worklets": "0.13.0"
   },
   "devDependencies": {

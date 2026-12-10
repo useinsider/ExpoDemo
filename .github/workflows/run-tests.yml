@@ -42,9 +42,6 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 60
     env:
-      EXPORT_PLATFORMS: |
-        ios
-        android
       ANDROID_ARCHITECTURES: x86_64
     steps:
       - uses: actions/checkout@v7
@@ -64,14 +61,7 @@ jobs:
         run: npm ci --registry=https://registry.npmjs.org --no-audit --no-fund
 
       - name: Export JS bundles
-        run: |
-          set -euo pipefail
-          IFS=$'\n'
-          args=()
-          for platform in $EXPORT_PLATFORMS; do
-            args+=(--platform "$platform")
-          done
-          npx expo export "${args[@]}" --output-dir "$RUNNER_TEMP/export"
+        run: npx expo export --output-dir "$RUNNER_TEMP/export"
 
       # The debug signing config expects android/app/insider.jks; both files are gitignored.
       - name: Write CI-only Firebase config and keystore
