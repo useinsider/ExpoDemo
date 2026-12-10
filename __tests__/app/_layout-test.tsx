@@ -68,6 +68,7 @@ describe('RootLayout Insider initialisation', () => {
     ['NOTIFICATION_OPEN', InsiderCallbackType.NOTIFICATION_OPEN],
     ['TEMP_STORE_CUSTOM_ACTION', InsiderCallbackType.TEMP_STORE_CUSTOM_ACTION],
     ['INAPP_SEEN', InsiderCallbackType.INAPP_SEEN],
+    ['SESSION_STARTED', InsiderCallbackType.SESSION_STARTED],
   ])('logs %s callbacks', async (name, type) => {
     await render(<RootLayout />);
     const callback = init.mock.calls[0][2];
