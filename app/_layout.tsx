@@ -26,6 +26,9 @@ const initInsider = () => {
         case InsiderCallbackType.INAPP_SEEN:
           console.log("[INSIDER][INAPP_SEEN]: ", data);
           break;
+        case InsiderCallbackType.SESSION_STARTED:
+          console.log("[INSIDER][SESSION_STARTED]: ", data);
+          break;
       }
     }
   );
