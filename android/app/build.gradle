@@ -103,6 +103,7 @@ android {
         // FIXME-INSIDER: Please change with your partner name.
         manifestPlaceholders = ['partner': 'your_partner_name']
     }
+    // FIXME-INSIDER: Replace with your own keystore before shipping a release build.
     signingConfigs {
         debug {
             storeFile file('debug.keystore')
