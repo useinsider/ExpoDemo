@@ -63,14 +63,8 @@ jobs:
       - name: Export JS bundles
         run: npx expo export --output-dir "$RUNNER_TEMP/export"
 
-      # The debug signing config expects android/app/insider.jks; both files are gitignored.
-      - name: Write CI-only Firebase config and keystore
-        run: |
-          set -euo pipefail
-          cp ci/fixtures/google-services.json android/app/google-services.json
-          keytool -genkeypair -keystore android/app/insider.jks -alias insider \
-            -storepass 123456 -keypass 123456 -keyalg RSA -keysize 2048 -validity 1 \
-            -dname "CN=CI Throwaway"
+      - name: Write CI-only Firebase config
+        run: cp ci/fixtures/google-services.json android/app/google-services.json
 
       - name: Assemble debug APK
         working-directory: android
