@@ -31,7 +31,7 @@ This Demo contains simple methods that you can use with the Insider SDK.
 
 Install all npm packages by running the `npm install` command in the home directory.
 
-Set the `EXPO_PUBLIC_INSIDER_PARTNER` environment variable to your partner name (in your shell or a `.env.local` file, which Expo loads), and replace the app group value in `app/_layout.tsx`. The other values are set for Insider's internal test apps; replace them to run the demo with your own app:
+Set the `EXPO_PUBLIC_INSIDER_PARTNER` environment variable to your partner name, and replace the app group value in `app/_layout.tsx`. The other values are set for Insider's internal test apps; replace them to run the demo with your own app:
 
 | Value | Where | Demo value |
 |---|---|---|
@@ -51,13 +51,13 @@ Note: Can easily find the warnings added as comments by searching the `FIXME-INS
 ### Android
 
 1. Add `google-services.json` and `agconnect-services.json` to `android/app` folder. Both are git-ignored; for the demo values, copy them from the `app` module of the Android SDK repository.
-2. Gradle takes the `partner` manifest placeholder from `EXPO_PUBLIC_INSIDER_PARTNER` (Gradle property or environment variable). (This step is important to add test device with QR or Email in the panel.)
+2. Gradle takes the `partner` manifest placeholder from the `EXPO_PUBLIC_INSIDER_PARTNER` environment variable, so build with `npm run android` (or `./gradlew` from a shell that has the variable set) to give the JavaScript code and the manifest the same partner. (This step is important to add test device with QR or Email in the panel.)
 3. And run project with `npm run android` command.
 
 ### iOS
 
 1. Open XCode and check the app group and bundle identifier for all targets.
-2. The main target's `insider` URL type is `insider$(EXPO_PUBLIC_INSIDER_PARTNER)`: build with the variable set, or add an `EXPO_PUBLIC_INSIDER_PARTNER` build setting in Xcode. (This step is important to add test device with QR or Email in the panel.)
+2. The main target's `insider` URL type is `insider$(EXPO_PUBLIC_INSIDER_PARTNER:default=your_partner_name)`: build with `npm run ios` (or `xcodebuild` from a shell that has the variable set). An Xcode build from the IDE does not see shell variables; add an `EXPO_PUBLIC_INSIDER_PARTNER` build setting for it. (This step is important to add test device with QR or Email in the panel.)
 3. Change APP_GROUP variables value in `InsiderNotificationService/NotificationService.m` and `InsiderNotificationContent/NotificationViewController.m` files.
 4. And run project with `npm run ios` command.
 

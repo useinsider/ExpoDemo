@@ -22,14 +22,19 @@ const init = RNInsider.init as jest.Mock;
 
 describe('RootLayout Insider initialisation', () => {
   let log: jest.SpyInstance;
+  const shellPartner = process.env.EXPO_PUBLIC_INSIDER_PARTNER;
 
   beforeEach(() => {
     jest.clearAllMocks();
     log = jest.spyOn(console, 'log').mockImplementation(() => {});
+    delete process.env.EXPO_PUBLIC_INSIDER_PARTNER;
   });
 
   afterEach(() => {
     jest.restoreAllMocks();
+    if (shellPartner !== undefined) {
+      process.env.EXPO_PUBLIC_INSIDER_PARTNER = shellPartner;
+    }
   });
 
   it('initialises the SDK with the partner name, app group and a callback', async () => {
@@ -44,15 +49,12 @@ describe('RootLayout Insider initialisation', () => {
   });
 
   it('initialises the SDK with EXPO_PUBLIC_INSIDER_PARTNER when it is set', async () => {
-    process.env.EXPO_PUBLIC_INSIDER_PARTNER = 'orkunbites';
-    try {
-      await render(<RootLayout />);
-    } finally {
-      delete process.env.EXPO_PUBLIC_INSIDER_PARTNER;
-    }
+    process.env.EXPO_PUBLIC_INSIDER_PARTNER = 'examplepartner';
+
+    await render(<RootLayout />);
 
     expect(init).toHaveBeenCalledWith(
-      'orkunbites',
+      'examplepartner',
       'group.com.useinsider.mobile-ios',
       expect.any(Function)
     );
