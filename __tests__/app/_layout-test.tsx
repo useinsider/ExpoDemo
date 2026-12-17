@@ -43,6 +43,21 @@ describe('RootLayout Insider initialisation', () => {
     );
   });
 
+  it('initialises the SDK with EXPO_PUBLIC_INSIDER_PARTNER when it is set', async () => {
+    process.env.EXPO_PUBLIC_INSIDER_PARTNER = 'orkunbites';
+    try {
+      await render(<RootLayout />);
+    } finally {
+      delete process.env.EXPO_PUBLIC_INSIDER_PARTNER;
+    }
+
+    expect(init).toHaveBeenCalledWith(
+      'orkunbites',
+      'group.com.useinsider.mobile-ios',
+      expect.any(Function)
+    );
+  });
+
   it('applies the demo permission and collection settings', async () => {
     await render(<RootLayout />);
 
