@@ -100,8 +100,8 @@ android {
         versionName "1.0.0"
 
         buildConfigField "String", "REACT_NATIVE_RELEASE_LEVEL", "\"${findProperty('reactNativeReleaseLevel') ?: 'stable'}\""
-        // FIXME-INSIDER: Please change with your partner name.
-        manifestPlaceholders = ['partner': 'your_partner_name']
+        // FIXME-INSIDER: Set the EXPO_PUBLIC_INSIDER_PARTNER environment variable.
+        manifestPlaceholders = ['partner': System.getenv('EXPO_PUBLIC_INSIDER_PARTNER') ?: 'your_partner_name']
     }
     // FIXME-INSIDER: Replace with your own keystore before shipping a release build.
     signingConfigs {

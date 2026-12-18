@@ -38,7 +38,7 @@
 			<string>insider</string>
 			<key>CFBundleURLSchemes</key>
 			<array>
-				<string>insider{your_partner_name}</string>
+				<string>insider$(EXPO_PUBLIC_INSIDER_PARTNER:default=your_partner_name)</string>
 			</array>
 		</dict>
 	</array>

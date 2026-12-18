@@ -11,9 +11,9 @@ import { useColorScheme } from '@/hooks/useColorScheme';
 SplashScreen.preventAutoHideAsync();
 
 const initInsider = () => {
-  // FIXME-INSIDER: Please change with your partner name and app group.
+  // FIXME-INSIDER: Set EXPO_PUBLIC_INSIDER_PARTNER and change the app group.
   RNInsider.init(
-    "your_partner_name",
+    process.env.EXPO_PUBLIC_INSIDER_PARTNER || "your_partner_name",
     "group.com.useinsider.mobile-ios",
     (type: any, data: any) => {
       switch (type) {

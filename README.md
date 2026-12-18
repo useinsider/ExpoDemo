@@ -31,7 +31,7 @@ This Demo contains simple methods that you can use with the Insider SDK.
 
 Install all npm packages by running the `npm install` command in the home directory.
 
-Replace partner name and app group value in `app/_layout.tsx` with your info. The other values are set for Insider's internal test apps; replace them to run the demo with your own app:
+Set the `EXPO_PUBLIC_INSIDER_PARTNER` environment variable to your partner name, and replace the app group value in `app/_layout.tsx`. The other values are set for Insider's internal test apps; replace them to run the demo with your own app:
 
 | Value | Where | Demo value |
 |---|---|---|
@@ -51,13 +51,13 @@ Note: Can easily find the warnings added as comments by searching the `FIXME-INS
 ### Android
 
 1. Add `google-services.json` and `agconnect-services.json` to `android/app` folder. Both are git-ignored; for the demo values, copy them from the `app` module of the Android SDK repository.
-2. Replace manifestPlaceholders -> partner value with your partner name in `android/app/build.gradle` file. (This step is important to add test device with QR or Email in the panel.)
+2. Gradle takes the `partner` manifest placeholder from the `EXPO_PUBLIC_INSIDER_PARTNER` environment variable, so build with `npm run android` (or `./gradlew` from a shell that has the variable set) to give the JavaScript code and the manifest the same partner. (This step is important to add test device with QR or Email in the panel.)
 3. And run project with `npm run android` command.
 
 ### iOS
 
 1. Open XCode and check the app group and bundle identifier for all targets.
-2. Replace `insider` URL type in main target Info -> URL Types with your partner name. (This step is important to add test device with QR or Email in the panel.)
+2. The main target's `insider` URL type is `insider$(EXPO_PUBLIC_INSIDER_PARTNER:default=your_partner_name)`: build with `npm run ios` (or `xcodebuild` from a shell that has the variable set). An Xcode build from the IDE does not see shell variables; add an `EXPO_PUBLIC_INSIDER_PARTNER` build setting for it. (This step is important to add test device with QR or Email in the panel.)
 3. Change APP_GROUP variables value in `InsiderNotificationService/NotificationService.m` and `InsiderNotificationContent/NotificationViewController.m` files.
 4. And run project with `npm run ios` command. It runs `pod install`, which links the Insider iOS SDK from the [Insider-iOS-SDK](https://github.com/useinsider/Insider-iOS-SDK) Swift package into the app and both notification extensions, so the extensions need no pods in the `Podfile`. The Content extension loads `InsiderInterface.storyboard` from its own folder; replace it with the copy from the matching Insider-iOS-SDK tag when you upgrade `react-native-insider`.
 
