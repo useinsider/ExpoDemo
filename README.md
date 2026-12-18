@@ -59,7 +59,7 @@ Note: Can easily find the warnings added as comments by searching the `FIXME-INS
 1. Open XCode and check the app group and bundle identifier for all targets.
 2. Replace `insider` URL type in main target Info -> URL Types with your partner name. (This step is important to add test device with QR or Email in the panel.)
 3. Change APP_GROUP variables value in `InsiderNotificationService/NotificationService.m` and `InsiderNotificationContent/NotificationViewController.m` files.
-4. And run project with `npm run ios` command.
+4. And run project with `npm run ios` command. It runs `pod install`, which links the Insider iOS SDK from the [Insider-iOS-SDK](https://github.com/useinsider/Insider-iOS-SDK) Swift package into the app and both notification extensions, so the extensions need no pods in the `Podfile`. The Content extension loads `InsiderInterface.storyboard` from its own folder; replace it with the copy from the matching Insider-iOS-SDK tag when you upgrade `react-native-insider`.
 
 ### Android Release Builds and R8
 
